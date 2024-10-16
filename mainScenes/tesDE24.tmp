@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://do4h7tafb1kys"]
+
+[ext_resource type="Script" path="res://grid/TileMapDual.gd" id="1_12ai0"]
+
+[node name="Test" type="Node2D"]
+
+[node name="TileMapDual" type="Node" parent="."]
+script = ExtResource("1_12ai0")
