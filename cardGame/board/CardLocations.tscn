@@ -1,0 +1,38 @@
+[gd_scene load_steps=3 format=3 uid="uid://3rk8t2r10c4s"]
+
+[ext_resource type="Script" path="res://cardGame/board/CardLocations.cs" id="1_m1rqq"]
+[ext_resource type="PackedScene" uid="uid://urn387hs2yhl" path="res://cardGame/board/CardLocation.tscn" id="1_swjfb"]
+
+[node name="CardLocations" type="Node2D" node_paths=PackedStringArray("row1Node", "row2Node")]
+script = ExtResource("1_m1rqq")
+row1Node = NodePath("Row1")
+row2Node = NodePath("Row2")
+
+[node name="Row1" type="Node2D" parent="."]
+
+[node name="CardLocation" parent="Row1" instance=ExtResource("1_swjfb")]
+position = Vector2(-1, 0)
+
+[node name="CardLocation2" parent="Row1" instance=ExtResource("1_swjfb")]
+position = Vector2(190, 2)
+
+[node name="CardLocation3" parent="Row1" instance=ExtResource("1_swjfb")]
+position = Vector2(383, 3)
+
+[node name="CardLocation4" parent="Row1" instance=ExtResource("1_swjfb")]
+position = Vector2(578, 5)
+
+[node name="Row2" type="Node2D" parent="."]
+position = Vector2(0, 222)
+
+[node name="CardLocation" parent="Row2" instance=ExtResource("1_swjfb")]
+position = Vector2(-1, 0)
+
+[node name="CardLocation2" parent="Row2" instance=ExtResource("1_swjfb")]
+position = Vector2(190, 2)
+
+[node name="CardLocation3" parent="Row2" instance=ExtResource("1_swjfb")]
+position = Vector2(383, 3)
+
+[node name="CardLocation4" parent="Row2" instance=ExtResource("1_swjfb")]
+position = Vector2(578, 5)

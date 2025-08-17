@@ -1,0 +1,13 @@
+[gd_resource type="StyleBoxTexture" load_steps=2 format=3 uid="uid://c31y0qllyrjsm"]
+
+[ext_resource type="Texture2D" uid="uid://dspr80wf4cyc" path="res://themes/sprites/Woodborder_rescale.png" id="1_hvkfx"]
+
+[resource]
+texture = ExtResource("1_hvkfx")
+texture_margin_left = 75.9184
+texture_margin_top = 95.0363
+texture_margin_right = 75.9153
+texture_margin_bottom = 95.4204
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+region_rect = Rect2(4, 4, 476, 476)

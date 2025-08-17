@@ -1,0 +1,47 @@
+[gd_scene load_steps=6 format=3 uid="uid://fola0pg28c4h"]
+
+[ext_resource type="Texture2D" uid="uid://djpc68di8w20s" path="res://cardGame/dice/sprites/GreyDice.png" id="1_lbake"]
+[ext_resource type="Script" path="res://cardGame/dice/DiceObject.cs" id="1_u1uuu"]
+[ext_resource type="Resource" uid="uid://sh4nh2e3j8qu" path="res://cardGame/dice/resources/Dice4.tres" id="2_uupaf"]
+[ext_resource type="AudioStream" uid="uid://csxpntdm6f7th" path="res://cardGame/dice/audio/dice-shake-2.ogg" id="4_dfdtc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cte4j"]
+size = Vector2(96, 96)
+
+[node name="DiceObject" type="Node2D" node_paths=PackedStringArray("backgroundImage", "valueLabel", "audio", "hitBox")]
+script = ExtResource("1_u1uuu")
+dice = ExtResource("2_uupaf")
+backgroundImage = NodePath("Background")
+valueLabel = NodePath("RichTextLabel")
+audio = NodePath("AudioStreamPlayer2D")
+hitBox = NodePath("HitBox")
+
+[node name="Background" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("1_lbake")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+offset_left = -43.0
+offset_top = -32.0
+offset_right = 44.0
+offset_bottom = 25.0
+theme_override_font_sizes/normal_font_size = 36
+bbcode_enabled = true
+text = "[center]1"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_dfdtc")
+
+[node name="HitBox" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -45.0
+offset_top = -43.0
+offset_right = 45.0
+offset_bottom = 45.0
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_cte4j")

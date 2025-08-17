@@ -6,7 +6,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dvivf"]
 size = Vector2(16, 26)
 
-[node name="PlayerCharacter" type="CharacterBody2D"]
+[node name="PlayerCharacter" type="CharacterBody2D" groups=["PlayerCharacter"]]
 script = ExtResource("1_fw1wr")
 maxSpeed = 100.0
 friction = 4000.0

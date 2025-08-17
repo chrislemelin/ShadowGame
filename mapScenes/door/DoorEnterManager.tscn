@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bcmrrvke17mhr"]
+
+[ext_resource type="Script" path="res://mapScenes/door/DoorEnterManager.gd" id="1_jabdy"]
+
+[node name="DoorEnterManager" type="Node2D" groups=["DoorEnterManager"]]
+script = ExtResource("1_jabdy")

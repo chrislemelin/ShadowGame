@@ -1,0 +1,13 @@
+[gd_resource type="StyleBoxTexture" load_steps=2 format=3 uid="uid://dedfqbx3qygen"]
+
+[ext_resource type="Texture2D" uid="uid://bwds77057p8u4" path="res://themes/sprites/Woodborder.png" id="1_rowve"]
+
+[resource]
+texture = ExtResource("1_rowve")
+texture_margin_left = 22.8706
+texture_margin_top = 20.039
+texture_margin_right = 20.9721
+texture_margin_bottom = 27.8965
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+region_rect = Rect2(0, 0, 200, 200)

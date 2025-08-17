@@ -1,0 +1,6 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://dir15bhbf41aw"]
+
+[ext_resource type="StyleBox" uid="uid://dedfqbx3qygen" path="res://themes/styleboxes/WoodUIStyleSmallBox.tres" id="1_gf53h"]
+
+[resource]
+Panel/styles/panel = ExtResource("1_gf53h")

@@ -1,0 +1,19 @@
+[gd_scene load_steps=5 format=3 uid="uid://c6prln10msq2o"]
+
+[ext_resource type="PackedScene" uid="uid://3rk8t2r10c4s" path="res://cardGame/board/CardLocations.tscn" id="1_2iq1b"]
+[ext_resource type="PackedScene" uid="uid://kx87g3s0hw8s" path="res://cardGame/board/Hand.tscn" id="2_qhhi7"]
+[ext_resource type="Resource" uid="uid://bjs1jlru7lp7a" path="res://cardGame/cards/PawnCard.tres" id="3_lbygi"]
+[ext_resource type="PackedScene" uid="uid://db1h42ynv5hqx" path="res://cardGame/dice/DiceHolder.tscn" id="4_v443k"]
+
+[node name="BoardScene" type="Node2D"]
+
+[node name="CardLocations" parent="." node_paths=PackedStringArray("hand") instance=ExtResource("1_2iq1b")]
+position = Vector2(566, 299)
+hand = NodePath("../Hand")
+
+[node name="Hand" parent="." instance=ExtResource("2_qhhi7")]
+position = Vector2(928, 875)
+cardResource = ExtResource("3_lbygi")
+
+[node name="DiceHolder" parent="." instance=ExtResource("4_v443k")]
+position = Vector2(1435, 316)

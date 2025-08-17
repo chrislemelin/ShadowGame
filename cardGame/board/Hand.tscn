@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://kx87g3s0hw8s"]
+
+[ext_resource type="Script" path="res://cardGame/board/Hand.cs" id="1_n7yds"]
+[ext_resource type="PackedScene" uid="uid://c7v1v4pxr6w0" path="res://cardGame/cards/CardUI.tscn" id="2_0frqa"]
+
+[node name="Hand" type="Node2D" node_paths=PackedStringArray("cardHolder") groups=["Hand"]]
+script = ExtResource("1_n7yds")
+cardHolder = NodePath("CardHolder")
+cardUITemplate = ExtResource("2_0frqa")
+cardWidth = 175
+
+[node name="CardHolder" type="Node2D" parent="."]

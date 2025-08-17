@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://db1h42ynv5hqx"]
+
+[ext_resource type="PackedScene" uid="uid://fola0pg28c4h" path="res://cardGame/dice/DiceObject.tscn" id="1_7dvob"]
+[ext_resource type="Script" path="res://cardGame/dice/DiceHolder.cs" id="1_al1la"]
+[ext_resource type="Texture2D" uid="uid://b2amkfq23dd0w" path="res://cardGame/sprites/Blank.png" id="2_ufo6x"]
+[ext_resource type="Resource" uid="uid://sh4nh2e3j8qu" path="res://cardGame/dice/resources/Dice4.tres" id="3_mwbdu"]
+
+[node name="DiceHolder" type="Node2D" node_paths=PackedStringArray("diceLocationsParent")]
+position = Vector2(-1, 3)
+script = ExtResource("1_al1la")
+diceObjectScene = ExtResource("1_7dvob")
+diceLocationsParent = NodePath("DiceLocations")
+dice = [ExtResource("3_mwbdu"), ExtResource("3_mwbdu"), ExtResource("3_mwbdu")]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0, 0.482353, 0.517647, 1)
+position = Vector2(219, 210.5)
+scale = Vector2(8.56, 8.3)
+texture = ExtResource("2_ufo6x")
+
+[node name="DiceLocations" type="Node2D" parent="."]
+
+[node name="Location1" type="Node2D" parent="DiceLocations"]
+position = Vector2(71, 118)
+
+[node name="Location2" type="Node2D" parent="DiceLocations"]
+position = Vector2(330, 106)
+
+[node name="Location3" type="Node2D" parent="DiceLocations"]
+position = Vector2(213, 287)

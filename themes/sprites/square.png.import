@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dq7pfoxufgrhd"
-path="res://.godot/imported/2x2_grass (1).png-7e504041308ac5be035897ff9c9c4a23.ctex"
+uid="uid://dq7shg4k6lsec"
+path="res://.godot/imported/square.png-b1620fdd19b1ca356887a2460ce04e03.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://grid/images/2x2_grass (1).png"
-dest_files=["res://.godot/imported/2x2_grass (1).png-7e504041308ac5be035897ff9c9c4a23.ctex"]
+source_file="res://themes/sprites/square.png"
+dest_files=["res://.godot/imported/square.png-b1620fdd19b1ca356887a2460ce04e03.ctex"]
 
 [params]
 

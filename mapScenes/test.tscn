@@ -1,8 +1,10 @@
-[gd_scene load_steps=7 format=4 uid="uid://do4h7tafb1kys"]
+[gd_scene load_steps=9 format=4 uid="uid://do4h7tafb1kys"]
 
-[ext_resource type="Script" path="res://grid/TileMapDual.gd" id="1_12ai0"]
-[ext_resource type="Texture2D" uid="uid://dq7pfoxufgrhd" path="res://grid/images/2x2_grass (1).png" id="1_ng5yb"]
+[ext_resource type="Script" path="res://mapScenes/grid/TileMapDual.gd" id="1_12ai0"]
+[ext_resource type="Texture2D" uid="uid://dq7pfoxufgrhd" path="res://mapScenes/grid/images/2x2_grass (1).png" id="1_ng5yb"]
 [ext_resource type="PackedScene" uid="uid://hxq1wtwovnh7" path="res://character/playerCharacter/PlayerCharacter.tscn" id="3_x1opa"]
+[ext_resource type="PackedScene" uid="uid://dibh5nuo6lici" path="res://ui/inventory/inventory.tscn" id="4_oh42c"]
+[ext_resource type="PackedScene" uid="uid://mvbrywotr33g" path="res://mapScenes/door/door.tscn" id="5_f0m7p"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_p37dr"]
 light_mode = 2
@@ -29,11 +31,12 @@ texture_region_size = Vector2i(64, 64)
 
 [sub_resource type="TileSet" id="TileSet_7fjt2"]
 tile_size = Vector2i(64, 64)
+physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_fiwdy")
 
 [node name="Test" type="Node2D"]
 
-[node name="TileMapDual" type="TileMapLayer" parent="."]
+[node name="GrassWithGround" type="TileMapLayer" parent="."]
 material = SubResource("CanvasItemMaterial_p37dr")
 position = Vector2(350, 125)
 scale = Vector2(0.25, 0.25)
@@ -46,3 +49,13 @@ position = Vector2(344, 120)
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(320, 180)
+
+[node name="Inventory" parent="." instance=ExtResource("4_oh42c")]
+visible = false
+offset_left = -1.0
+offset_top = -1.0
+offset_right = -1.0
+offset_bottom = -1.0
+
+[node name="Door" parent="." instance=ExtResource("5_f0m7p")]
+position = Vector2(466, 224)

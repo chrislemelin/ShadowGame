@@ -1,0 +1,48 @@
+[gd_scene load_steps=5 format=3 uid="uid://dibh5nuo6lici"]
+
+[ext_resource type="Theme" uid="uid://dir15bhbf41aw" path="res://themes/WoodUiTheme.tres" id="1_y0leh"]
+[ext_resource type="Script" path="res://ui/inventory/inventory.gd" id="2_i8abm"]
+[ext_resource type="PackedScene" uid="uid://bwacncwhab25h" path="res://ui/inventory/inventoryTile.tscn" id="3_e71lp"]
+[ext_resource type="Resource" uid="uid://cgqvckprqecbi" path="res://ui/inventory/items/InventoryItemTest.tres" id="4_1vulm"]
+
+[node name="Inventory" type="Control" node_paths=PackedStringArray("tileHolder")]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_y0leh")
+script = ExtResource("2_i8abm")
+tileBase = ExtResource("3_e71lp")
+inventorySize = 20
+tileHolder = NodePath("GridContainer")
+testItem = ExtResource("4_1vulm")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 22.0
+offset_right = 612.0
+offset_bottom = 334.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 51.0
+offset_top = 36.0
+offset_right = 598.0
+offset_bottom = 73.0
+bbcode_enabled = true
+text = "[center] Inventory"
+
+[node name="GridContainer" type="GridContainer" parent="."]
+layout_direction = 2
+layout_mode = 0
+offset_left = 56.0
+offset_top = 78.0
+offset_right = 598.0
+offset_bottom = 322.0
+columns = 6

@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://urn387hs2yhl"]
+
+[ext_resource type="Script" path="res://cardGame/board/CardLocation.cs" id="1_lx03f"]
+[ext_resource type="Texture2D" uid="uid://dq7shg4k6lsec" path="res://themes/sprites/square.png" id="1_wc4lw"]
+
+[node name="CardLocation" type="Node2D" node_paths=PackedStringArray("cardHolder", "control")]
+script = ExtResource("1_lx03f")
+cardHolder = NodePath("CardHolder")
+control = NodePath("Control")
+
+[node name="Background" type="Sprite2D" parent="."]
+modulate = Color(0.597176, 0.597176, 0.597176, 1)
+position = Vector2(80.5, 103.5)
+scale = Vector2(0.4025, 0.5175)
+texture = ExtResource("1_wc4lw")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 161.0
+offset_bottom = 207.0
+
+[node name="CardHolder" type="Node2D" parent="."]
+position = Vector2(8, 7)

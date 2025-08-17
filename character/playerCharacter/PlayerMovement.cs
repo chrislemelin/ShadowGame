@@ -40,7 +40,6 @@ public partial class PlayerMovement : CharacterBody2D
 	{
 		Velocity += movement;
 		Velocity = Velocity.LimitLength(maxSpeed);
-
 	}
 
 

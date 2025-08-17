@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DiceResource" load_steps=3 format=3 uid="uid://sh4nh2e3j8qu"]
+
+[ext_resource type="Script" path="res://cardGame/dice/DiceResource.cs" id="1_grtpl"]
+[ext_resource type="Texture2D" uid="uid://djpc68di8w20s" path="res://cardGame/dice/sprites/GreyDice.png" id="1_mjof7"]
+
+[resource]
+script = ExtResource("1_grtpl")
+rangeMin = 1
+rangeMax = 4
+image = ExtResource("1_mjof7")

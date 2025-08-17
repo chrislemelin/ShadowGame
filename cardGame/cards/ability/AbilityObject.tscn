@@ -1,0 +1,53 @@
+[gd_scene load_steps=4 format=3 uid="uid://fld8bx5tnrj1"]
+
+[ext_resource type="Script" path="res://cardGame/cards/ability/AbilityObject.cs" id="1_6ywi3"]
+[ext_resource type="Texture2D" uid="uid://djpc68di8w20s" path="res://cardGame/dice/sprites/GreyDice.png" id="1_8iday"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ae274"]
+size = Vector2(28, 28)
+
+[node name="HBoxContainer" type="HBoxContainer" node_paths=PackedStringArray("diceCostLabel", "abilityText", "draggableAreaVisual")]
+script = ExtResource("1_6ywi3")
+diceCostLabel = NodePath("DiceCost/RichTextLabel")
+abilityText = NodePath("RichTextLabel")
+draggableAreaVisual = NodePath("DiceCost/RigidBody2D/ColorRect")
+
+[node name="DiceCost" type="Control" parent="."]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="DiceCost"]
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 30.0
+texture = ExtResource("1_8iday")
+expand_mode = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="DiceCost"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 28.0
+offset_bottom = 26.0
+text = "3-4"
+fit_content = true
+
+[node name="RigidBody2D" type="RigidBody2D" parent="DiceCost"]
+gravity_scale = 0.0
+freeze = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DiceCost/RigidBody2D"]
+position = Vector2(15, 15)
+shape = SubResource("RectangleShape2D_ae274")
+
+[node name="ColorRect" type="ColorRect" parent="DiceCost/RigidBody2D"]
+offset_right = 30.0
+offset_bottom = 30.0
+color = Color(0.0705882, 0.0980392, 0.0980392, 0.509804)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "asetasetsfeasefasefasefasefasef"
+fit_content = true
+scroll_active = false

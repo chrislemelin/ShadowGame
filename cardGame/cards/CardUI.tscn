@@ -1,0 +1,83 @@
+[gd_scene load_steps=6 format=3 uid="uid://c7v1v4pxr6w0"]
+
+[ext_resource type="Script" path="res://cardGame/cards/CardUI.cs" id="1_3euqs"]
+[ext_resource type="Texture2D" uid="uid://b2amkfq23dd0w" path="res://cardGame/sprites/Blank.png" id="2_4fit3"]
+[ext_resource type="Resource" uid="uid://bjs1jlru7lp7a" path="res://cardGame/cards/PawnCard.tres" id="2_xgl2t"]
+[ext_resource type="Theme" uid="uid://bfv4u5djsubyg" path="res://cardGame/CardTheme.tres" id="3_ml3t5"]
+[ext_resource type="PackedScene" uid="uid://fld8bx5tnrj1" path="res://cardGame/cards/ability/AbilityObject.tscn" id="5_hbhio"]
+
+[node name="CardUi" type="Node2D" node_paths=PackedStringArray("title", "attackText", "healthText", "control", "highlight", "abilityObjectParent")]
+script = ExtResource("1_3euqs")
+title = NodePath("TitleText")
+attackText = NodePath("AttackText")
+healthText = NodePath("HealthText")
+cardResource = ExtResource("2_xgl2t")
+control = NodePath("Control")
+highlight = NodePath("HighlightBackground")
+hightlightColor = Color(1, 0.626443, 0.906416, 1)
+hoverColor = Color(0, 0, 0, 1)
+abilityObjectPackedScene = ExtResource("5_hbhio")
+abilityObjectParent = NodePath("AbiltiesContainer")
+
+[node name="HighlightBackground" type="Sprite2D" parent="."]
+visible = false
+modulate = Color(0, 0, 0, 1)
+position = Vector2(73, 96.5)
+scale = Vector2(3.04, 3.98)
+texture = ExtResource("2_4fit3")
+
+[node name="Background" type="Sprite2D" parent="."]
+modulate = Color(0.3071, 0.567894, 0.764198, 1)
+position = Vector2(73, 96.5)
+scale = Vector2(2.92, 3.86)
+texture = ExtResource("2_4fit3")
+
+[node name="TitleText" type="RichTextLabel" parent="."]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 280.0
+offset_bottom = 44.0
+scale = Vector2(0.5, 0.5)
+theme = ExtResource("3_ml3t5")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "[center]Pawn"
+scroll_active = false
+autowrap_mode = 0
+
+[node name="AttackText" type="RichTextLabel" parent="."]
+offset_left = 3.0
+offset_top = 171.0
+offset_right = 28.0
+offset_bottom = 193.0
+theme = ExtResource("3_ml3t5")
+bbcode_enabled = true
+text = "test title"
+scroll_active = false
+autowrap_mode = 0
+
+[node name="HealthText" type="RichTextLabel" parent="."]
+offset_left = 117.0
+offset_top = 171.0
+offset_right = 143.0
+offset_bottom = 193.0
+theme = ExtResource("3_ml3t5")
+bbcode_enabled = true
+text = "test title"
+scroll_active = false
+autowrap_mode = 0
+
+[node name="AbiltiesContainer" type="VBoxContainer" parent="."]
+offset_top = 30.0
+offset_right = 146.0
+offset_bottom = 156.0
+
+[node name="HBoxContainer" parent="AbiltiesContainer" instance=ExtResource("5_hbhio")]
+visible = false
+layout_mode = 2
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 146.0
+offset_bottom = 193.0

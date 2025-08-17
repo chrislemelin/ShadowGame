@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CardResource" load_steps=3 format=3 uid="uid://bjs1jlru7lp7a"]
+
+[ext_resource type="Script" path="res://cardGame/cards/CardResource.cs" id="1_dhpk3"]
+[ext_resource type="Resource" uid="uid://c4emlgpvhydd4" path="res://cardGame/cards/ability/Ability1.tres" id="1_oo4mr"]
+
+[resource]
+script = ExtResource("1_dhpk3")
+name = "Pawn"
+maxHealth = 1
+attack = 1
+abilities = Array[Object]([ExtResource("1_oo4mr")])

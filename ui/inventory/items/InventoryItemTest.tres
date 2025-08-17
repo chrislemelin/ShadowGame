@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="InventoryResource" load_steps=3 format=3 uid="uid://cgqvckprqecbi"]
+
+[ext_resource type="Script" path="res://ui/inventory/items/inventoryItemResource.gd" id="1_7msuu"]
+[ext_resource type="Texture2D" uid="uid://dujyspudu3yao" path="res://ui/inventory/items/sprites/bean-pixel-300px.png" id="1_iuvke"]
+
+[resource]
+script = ExtResource("1_7msuu")
+name = "Bean"
+image = ExtResource("1_iuvke")
+type = 0
