@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="CardResource" load_steps=12 format=3 uid="uid://cojdrgkntw1yd"]
+
+[ext_resource type="Script" path="res://cardGame/cards/CardResource.cs" id="1_7sc6e"]
+[ext_resource type="Script" path="res://util/OptionalIntResource.cs" id="1_tjt0l"]
+[ext_resource type="Script" path="res://cardGame/cards/diceCosts/DiceCostResource.cs" id="2_1a5uq"]
+[ext_resource type="Script" path="res://cardGame/cards/ability/abilityEffect/DamageEffectResource.cs" id="3_cje5r"]
+[ext_resource type="Script" path="res://cardGame/cards/ability/AbilityResource.cs" id="4_hcvub"]
+
+[sub_resource type="Resource" id="Resource_56vbj"]
+script = ExtResource("1_tjt0l")
+_hasValue = false
+_value = 0
+
+[sub_resource type="Resource" id="Resource_5q4yp"]
+script = ExtResource("1_tjt0l")
+_hasValue = false
+_value = 0
+
+[sub_resource type="Resource" id="Resource_vphpx"]
+script = ExtResource("1_tjt0l")
+_hasValue = true
+_value = 3
+
+[sub_resource type="Resource" id="Resource_e425y"]
+script = ExtResource("2_1a5uq")
+acceptAnyDice = false
+minAcceptDice = SubResource("Resource_5q4yp")
+maxAcceptDice = SubResource("Resource_56vbj")
+singleValueAcceptDice = SubResource("Resource_vphpx")
+singleValueFloor = false
+singleValueCeil = true
+
+[sub_resource type="Resource" id="Resource_kpys6"]
+script = ExtResource("3_cje5r")
+intValue = 2
+description = "Deal 2 Damage"
+
+[sub_resource type="Resource" id="Resource_3ynvs"]
+script = ExtResource("4_hcvub")
+diceCostResource = SubResource("Resource_e425y")
+effectResource = SubResource("Resource_kpys6")
+isRepeatable = false
+
+[resource]
+script = ExtResource("1_7sc6e")
+name = "Wand 2"
+maxHealth = 2
+attack = 1
+ranged = true
+isShielded = false
+abilities = [SubResource("Resource_3ynvs")]
+cardPlayedEffects = []
+playDiceCost = []

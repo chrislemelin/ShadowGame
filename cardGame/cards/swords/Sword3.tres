@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardResource" load_steps=4 format=3 uid="uid://ybxx4clr6yan"]
+
+[ext_resource type="Script" path="res://cardGame/cards/ability/abilityEffect/ShieldSelfEffectResource.cs" id="1_0jw2h"]
+[ext_resource type="Script" path="res://cardGame/cards/CardResource.cs" id="3_c3kib"]
+
+[sub_resource type="Resource" id="Resource_1khdy"]
+script = ExtResource("1_0jw2h")
+intValue = 0
+description = ""
+
+[resource]
+script = ExtResource("3_c3kib")
+name = "Sword 3"
+maxHealth = 1
+attack = 3
+ranged = false
+isShielded = false
+abilities = []
+cardPlayedEffects = [SubResource("Resource_1khdy")]
+playDiceCost = []

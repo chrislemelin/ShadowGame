@@ -6,6 +6,6 @@
 [resource]
 script = ExtResource("1_dhpk3")
 name = "Pawn"
-maxHealth = 1
+maxHealth = 5
 attack = 1
 abilities = Array[Object]([ExtResource("1_oo4mr")])

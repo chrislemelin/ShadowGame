@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardResource" load_steps=2 format=3 uid="uid://df8msf1gx0fa0"]
+
+[ext_resource type="Script" path="res://cardGame/cards/CardResource.cs" id="1_e4no1"]
+
+[resource]
+script = ExtResource("1_e4no1")
+name = "Wand 1"
+maxHealth = 2
+attack = 2
+ranged = true
+isShielded = false
+abilities = []
+cardPlayedEffects = []
+playDiceCost = []

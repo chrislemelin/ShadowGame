@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="CardResource" load_steps=8 format=3 uid="uid://b0y8ebapol16y"]
+
+[ext_resource type="Script" path="res://cardGame/cards/CardResource.cs" id="1_48koc"]
+[ext_resource type="Script" path="res://util/OptionalIntResource.cs" id="1_vb6q4"]
+[ext_resource type="Script" path="res://cardGame/cards/diceCosts/DiceCostResource.cs" id="2_2pbf0"]
+
+[sub_resource type="Resource" id="Resource_w5ijo"]
+script = ExtResource("1_vb6q4")
+_hasValue = false
+_value = 0
+
+[sub_resource type="Resource" id="Resource_ac0lw"]
+script = ExtResource("1_vb6q4")
+_hasValue = false
+_value = 0
+
+[sub_resource type="Resource" id="Resource_jbo7y"]
+script = ExtResource("1_vb6q4")
+_hasValue = true
+_value = 2
+
+[sub_resource type="Resource" id="Resource_3pios"]
+script = ExtResource("2_2pbf0")
+acceptAnyDice = false
+minAcceptDice = SubResource("Resource_ac0lw")
+maxAcceptDice = SubResource("Resource_w5ijo")
+singleValueAcceptDice = SubResource("Resource_jbo7y")
+singleValueFloor = false
+singleValueCeil = true
+
+[resource]
+script = ExtResource("1_48koc")
+name = "Sword 2"
+maxHealth = 4
+attack = 4
+abilities = []
+playDiceCost = [SubResource("Resource_3pios")]

@@ -1,23 +1,34 @@
-[gd_scene load_steps=6 format=3 uid="uid://c7v1v4pxr6w0"]
+[gd_scene load_steps=11 format=3 uid="uid://c7v1v4pxr6w0"]
 
 [ext_resource type="Script" path="res://cardGame/cards/CardUI.cs" id="1_3euqs"]
 [ext_resource type="Texture2D" uid="uid://b2amkfq23dd0w" path="res://cardGame/sprites/Blank.png" id="2_4fit3"]
 [ext_resource type="Resource" uid="uid://bjs1jlru7lp7a" path="res://cardGame/cards/PawnCard.tres" id="2_xgl2t"]
 [ext_resource type="Theme" uid="uid://bfv4u5djsubyg" path="res://cardGame/CardTheme.tres" id="3_ml3t5"]
+[ext_resource type="Texture2D" uid="uid://cphouycp6y7sf" path="res://cardGame/cards/sprites/icons/pocket-bow.png" id="3_tprqk"]
 [ext_resource type="PackedScene" uid="uid://fld8bx5tnrj1" path="res://cardGame/cards/ability/AbilityObject.tscn" id="5_hbhio"]
+[ext_resource type="PackedScene" uid="uid://nkhlhmvns4cm" path="res://cardGame/cards/diceCosts/CardDiceCost.tscn" id="7_d2gmq"]
+[ext_resource type="Texture2D" uid="uid://7lrhggdrcl40" path="res://cardGame/cards/sprites/icons/crossed-swords.png" id="7_kl3ow"]
+[ext_resource type="Texture2D" uid="uid://qfxdxpsr4y8e" path="res://cardGame/cards/sprites/icons/hearts.png" id="8_ncsw7"]
+[ext_resource type="Texture2D" uid="uid://yfr7mwglwai7" path="res://cardGame/cards/sprites/icons/shield.png" id="9_pem7m"]
 
-[node name="CardUi" type="Node2D" node_paths=PackedStringArray("title", "attackText", "healthText", "control", "highlight", "abilityObjectParent")]
+[node name="CardUi" type="Node2D" node_paths=PackedStringArray("title", "attackText", "healthText", "control", "highlight", "disabledRect", "shieldIcon", "attackSprite", "abilityObjectParent", "cardDiceCostParent")]
 script = ExtResource("1_3euqs")
 title = NodePath("TitleText")
-attackText = NodePath("AttackText")
-healthText = NodePath("HealthText")
+attackText = NodePath("Attack/AttackText")
+healthText = NodePath("Health/HealthText")
 cardResource = ExtResource("2_xgl2t")
 control = NodePath("Control")
 highlight = NodePath("HighlightBackground")
 hightlightColor = Color(1, 0.626443, 0.906416, 1)
 hoverColor = Color(0, 0, 0, 1)
+disabledRect = NodePath("DisabledRect")
+shieldIcon = NodePath("Shield")
+rangedTexture = ExtResource("3_tprqk")
+attackSprite = NodePath("Attack/Sprite2D")
 abilityObjectPackedScene = ExtResource("5_hbhio")
 abilityObjectParent = NodePath("AbiltiesContainer")
+cardDiceCostPackedScene = ExtResource("7_d2gmq")
+cardDiceCostParent = NodePath("DiceCostContainer")
 
 [node name="HighlightBackground" type="Sprite2D" parent="."]
 visible = false
@@ -33,10 +44,10 @@ scale = Vector2(2.92, 3.86)
 texture = ExtResource("2_4fit3")
 
 [node name="TitleText" type="RichTextLabel" parent="."]
-offset_left = 4.0
-offset_top = 4.0
-offset_right = 280.0
-offset_bottom = 44.0
+offset_left = 3.0
+offset_top = 8.0
+offset_right = 279.0
+offset_bottom = 48.0
 scale = Vector2(0.5, 0.5)
 theme = ExtResource("3_ml3t5")
 theme_override_font_sizes/normal_font_size = 32
@@ -45,39 +56,65 @@ text = "[center]Pawn"
 scroll_active = false
 autowrap_mode = 0
 
-[node name="AttackText" type="RichTextLabel" parent="."]
-offset_left = 3.0
-offset_top = 171.0
-offset_right = 28.0
-offset_bottom = 193.0
-theme = ExtResource("3_ml3t5")
-bbcode_enabled = true
-text = "test title"
-scroll_active = false
-autowrap_mode = 0
-
-[node name="HealthText" type="RichTextLabel" parent="."]
-offset_left = 117.0
-offset_top = 171.0
-offset_right = 143.0
-offset_bottom = 193.0
-theme = ExtResource("3_ml3t5")
-bbcode_enabled = true
-text = "test title"
-scroll_active = false
-autowrap_mode = 0
-
 [node name="AbiltiesContainer" type="VBoxContainer" parent="."]
 offset_top = 30.0
 offset_right = 146.0
 offset_bottom = 156.0
 
-[node name="HBoxContainer" parent="AbiltiesContainer" instance=ExtResource("5_hbhio")]
-visible = false
-layout_mode = 2
-
 [node name="Control" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 0
+offset_right = 146.0
+offset_bottom = 193.0
+
+[node name="DiceCostContainer" type="HBoxContainer" parent="."]
+offset_left = -5.0
+offset_top = -15.0
+offset_right = 78.0
+offset_bottom = 12.0
+
+[node name="Attack" type="Node2D" parent="."]
+position = Vector2(1, 173)
+
+[node name="AttackText" type="RichTextLabel" parent="Attack"]
+offset_right = 25.0
+offset_bottom = 22.0
+theme = ExtResource("3_ml3t5")
+bbcode_enabled = true
+text = "test title"
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Attack"]
+position = Vector2(13, -8)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("7_kl3ow")
+
+[node name="Health" type="Node2D" parent="."]
+position = Vector2(118, 171)
+
+[node name="HealthText" type="RichTextLabel" parent="Health"]
+offset_right = 26.0
+offset_bottom = 22.0
+theme = ExtResource("3_ml3t5")
+bbcode_enabled = true
+text = "[center]1"
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Health"]
+position = Vector2(14, -9)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("8_ncsw7")
+
+[node name="Shield" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Shield"]
+position = Vector2(130, 17)
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("9_pem7m")
+
+[node name="DisabledRect" type="ColorRect" parent="."]
+modulate = Color(0.24, 0.24, 0.24, 0.482353)
 offset_right = 146.0
 offset_bottom = 193.0

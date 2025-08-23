@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="CardResource" load_steps=13 format=3 uid="uid://c0v1r7xy0cxj1"]
+
+[ext_resource type="Script" path="res://util/OptionalIntResource.cs" id="1_xj7bp"]
+[ext_resource type="Script" path="res://cardGame/cards/diceCosts/DiceCostResource.cs" id="2_pxw18"]
+[ext_resource type="Resource" uid="uid://dugvm2syhet2m" path="res://cardGame/dice/resources/Dice1.tres" id="3_bib85"]
+[ext_resource type="Script" path="res://cardGame/cards/ability/AbilityResource.cs" id="4_gp15c"]
+[ext_resource type="Script" path="res://cardGame/cards/ability/abilityEffect/AddDiceEffectResource.cs" id="4_iitmn"]
+[ext_resource type="Script" path="res://cardGame/cards/CardResource.cs" id="5_5qvcg"]
+
+[sub_resource type="Resource" id="Resource_i6bwo"]
+script = ExtResource("1_xj7bp")
+_hasValue = false
+_value = 0
+
+[sub_resource type="Resource" id="Resource_ve5r0"]
+script = ExtResource("1_xj7bp")
+_hasValue = false
+_value = 0
+
+[sub_resource type="Resource" id="Resource_r8ka1"]
+script = ExtResource("1_xj7bp")
+_hasValue = true
+_value = 3
+
+[sub_resource type="Resource" id="Resource_lxacf"]
+script = ExtResource("2_pxw18")
+acceptAnyDice = false
+minAcceptDice = SubResource("Resource_ve5r0")
+maxAcceptDice = SubResource("Resource_i6bwo")
+singleValueAcceptDice = SubResource("Resource_r8ka1")
+singleValueFloor = false
+singleValueCeil = true
+
+[sub_resource type="Resource" id="Resource_yj8ei"]
+script = ExtResource("4_iitmn")
+numberOfDice = 2
+diceResource = ExtResource("3_bib85")
+intValue = 0
+description = "Adds 2 D1."
+
+[sub_resource type="Resource" id="Resource_am2j2"]
+script = ExtResource("4_gp15c")
+diceCostResource = SubResource("Resource_lxacf")
+effectResource = SubResource("Resource_yj8ei")
+isRepeatable = false
+
+[resource]
+script = ExtResource("5_5qvcg")
+name = "Pent 3"
+maxHealth = 2
+attack = 0
+ranged = false
+isShielded = false
+abilities = [SubResource("Resource_am2j2")]
+cardPlayedEffects = []
+playDiceCost = []

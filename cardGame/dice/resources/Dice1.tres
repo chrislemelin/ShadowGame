@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DiceResource" load_steps=3 format=3 uid="uid://dugvm2syhet2m"]
+
+[ext_resource type="Texture2D" uid="uid://d1n6n0r4l7qx5" path="res://cardGame/dice/sprites/BlankDice.png" id="1_cpfpd"]
+[ext_resource type="Script" path="res://cardGame/dice/DiceResource.cs" id="2_dx8tf"]
+
+[resource]
+script = ExtResource("2_dx8tf")
+rangeMin = 1
+rangeMax = 1
+image = ExtResource("1_cpfpd")
+imageColor = Color(0.185497, 0.41621, 1, 1)

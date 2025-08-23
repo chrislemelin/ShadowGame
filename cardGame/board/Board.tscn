@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://3rk8t2r10c4s"]
 
-[ext_resource type="Script" path="res://cardGame/board/CardLocations.cs" id="1_m1rqq"]
+[ext_resource type="Script" path="res://cardGame/board/Board.cs" id="1_m1rqq"]
 [ext_resource type="PackedScene" uid="uid://urn387hs2yhl" path="res://cardGame/board/CardLocation.tscn" id="1_swjfb"]
 
 [node name="CardLocations" type="Node2D" node_paths=PackedStringArray("row1Node", "row2Node")]

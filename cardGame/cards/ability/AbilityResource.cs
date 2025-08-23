@@ -4,53 +4,38 @@ using System;
 [GlobalClass, Tool]
 public partial class AbilityResource : Resource
 {
-    [Export]
-    bool acceptAnyDice = false;
-    [Export]
-    OptionalIntResource minAcceptDice;
-    [Export]
-    OptionalIntResource maxAcceptDice;
-    [Export]
-    OptionalIntResource singleValueAcceptDice;
-    [Export]
-    bool singleValueFloor = false;
-    [Export]
-    bool singleValueCeil = false;
 
     [Export]
+    public DiceCostResource diceCostResource { get; private set; }
+    [Export]
     private EffectResource effectResource;
+    [Export]
+    public bool isRepeatable = false;
+
+    private CardResource cardResource;
+
+    public void init(CardResource cardResource)
+    {
+        this.cardResource = cardResource;
+    }
+
+    public void doEffect(DiceObject diceObject)
+    {
+        effectResource.doEffect(Optional.Some(cardResource) ,Optional.Some(diceObject));
+    }
+    public DiceCostResource getDiceCostResource()
+    {
+        return diceCostResource;
+    }
 
     public string getEffectDescription()
     {
-        return effectResource.getDescription();
+        return effectResource.getDescription() + (isRepeatable? ". Repeatable" : "");
     }
 
     public string getDiceCostString()
     {
-        if (acceptAnyDice)
-        {
-            return "-";
-        }
-        if (minAcceptDice.HasValue && maxAcceptDice.HasValue)
-        { 
-            return minAcceptDice.GetValue().ToString() + "-" + maxAcceptDice.GetValue().ToString();
-        }
-        if (singleValueAcceptDice.HasValue)
-        {
-            int singleValue = singleValueAcceptDice.GetValue();
-            string returnString = singleValue.ToString();
-            if (singleValueFloor)
-            {
-                return "<=" + returnString;
-            }
-            if (singleValueCeil)
-            {
-                return ">=" + returnString;
-            }
-            return returnString;
-        }
-        // this thing is misconfigured :(
-        return ":(";
+        return diceCostResource.getDiceCostString();
     }
 
 }

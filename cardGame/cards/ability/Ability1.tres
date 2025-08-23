@@ -1,35 +1,40 @@
-[gd_resource type="Resource" script_class="AbilityResource" load_steps=8 format=3 uid="uid://c4emlgpvhydd4"]
+[gd_resource type="Resource" script_class="AbilityResource" load_steps=10 format=3 uid="uid://c4emlgpvhydd4"]
 
 [ext_resource type="Script" path="res://cardGame/cards/ability/abilityEffect/DamageEffectResource.cs" id="1_fmcme"]
 [ext_resource type="Script" path="res://util/OptionalIntResource.cs" id="1_l5wsl"]
 [ext_resource type="Script" path="res://cardGame/cards/ability/AbilityResource.cs" id="1_s3uyc"]
+[ext_resource type="Script" path="res://cardGame/cards/diceCosts/DiceCostResource.cs" id="2_radm6"]
+
+[sub_resource type="Resource" id="Resource_x1mh5"]
+script = ExtResource("1_l5wsl")
+_hasValue = true
+_value = 4
+
+[sub_resource type="Resource" id="Resource_vly85"]
+script = ExtResource("1_l5wsl")
+_hasValue = true
+_value = 3
+
+[sub_resource type="Resource" id="Resource_fo510"]
+script = ExtResource("1_l5wsl")
+_hasValue = false
+_value = 0
+
+[sub_resource type="Resource" id="Resource_5jmvu"]
+script = ExtResource("2_radm6")
+acceptAnyDice = false
+minAcceptDice = SubResource("Resource_vly85")
+maxAcceptDice = SubResource("Resource_x1mh5")
+singleValueAcceptDice = SubResource("Resource_fo510")
+singleValueFloor = false
+singleValueCeil = false
 
 [sub_resource type="Resource" id="Resource_yrr1c"]
 script = ExtResource("1_fmcme")
 intValue = 4
 description = "Do @intValue damage"
 
-[sub_resource type="Resource" id="Resource_nlfyd"]
-script = ExtResource("1_l5wsl")
-_hasValue = true
-_value = 4
-
-[sub_resource type="Resource" id="Resource_svp2s"]
-script = ExtResource("1_l5wsl")
-_hasValue = true
-_value = 3
-
-[sub_resource type="Resource" id="Resource_8m1u5"]
-script = ExtResource("1_l5wsl")
-_hasValue = false
-_value = 0
-
 [resource]
 script = ExtResource("1_s3uyc")
-acceptAnyDice = false
-minAcceptDice = SubResource("Resource_svp2s")
-maxAcceptDice = SubResource("Resource_nlfyd")
-singleValueAcceptDice = SubResource("Resource_8m1u5")
-singleValueFloor = false
-singleValueCeil = false
+diceCostResource = SubResource("Resource_5jmvu")
 effectResource = SubResource("Resource_yrr1c")

@@ -20,23 +20,24 @@ func goto_scene(path):
 
 
 func _deferred_goto_scene(path):
-	var doorManager:DoorEnterManager = get_tree().get_nodes_in_group("DoorEnterManager")[0] as DoorEnterManager
-	doorManager.saveLastScene()
-	# It is now safe to remove the current scene.
-	current_scene.free()
-
-	# Load the new scene.
-	var s = ResourceLoader.load(path)
-
-	# Instance the new scene.
-	current_scene = s.instantiate()
-
-	# Add it to the active scene, as child of root.
-	get_tree().root.add_child(current_scene)
-
-	# Optionally, to make it compatible with the SceneTree.change_scene_to_file() API.
-	get_tree().current_scene = current_scene
-	var loadPosition = doorManager.getEntryPoint()
-	var playerCharacter:Node2D = get_tree().get_nodes_in_group("PlayerCharacter")[0] as Node2D
-
-	playerCharacter.global_position = loadPosition
+	var s = "a";
+	#var doorManager:DoorEnterManager = get_tree().get_nodes_in_group("DoorEnterManager")[0] as DoorEnterManager
+	#doorManager.saveLastScene()
+	## It is now safe to remove the current scene.
+	#current_scene.free()
+#
+	## Load the new scene.
+	#var s = ResourceLoader.load(path)
+#
+	## Instance the new scene.
+	#current_scene = s.instantiate()
+#
+	## Add it to the active scene, as child of root.
+	#get_tree().root.add_child(current_scene)
+#
+	## Optionally, to make it compatible with the SceneTree.change_scene_to_file() API.
+	#get_tree().current_scene = current_scene
+	#var loadPosition = doorManager.getEntryPoint()
+	#var playerCharacter:Node2D = get_tree().get_nodes_in_group("PlayerCharacter")[0] as Node2D
+#
+	#playerCharacter.global_position = loadPosition

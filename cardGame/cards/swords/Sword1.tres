@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CardResource" load_steps=2 format=3 uid="uid://dph278b1swx1e"]
+
+[ext_resource type="Script" path="res://cardGame/cards/CardResource.cs" id="1_fntjo"]
+
+[resource]
+script = ExtResource("1_fntjo")
+name = "Sword 1"
+maxHealth = 3
+attack = 1
+abilities = []
+playDiceCost = []

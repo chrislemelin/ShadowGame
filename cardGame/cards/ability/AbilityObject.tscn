@@ -1,16 +1,19 @@
-[gd_scene load_steps=4 format=3 uid="uid://fld8bx5tnrj1"]
+[gd_scene load_steps=5 format=3 uid="uid://fld8bx5tnrj1"]
 
 [ext_resource type="Script" path="res://cardGame/cards/ability/AbilityObject.cs" id="1_6ywi3"]
 [ext_resource type="Texture2D" uid="uid://djpc68di8w20s" path="res://cardGame/dice/sprites/GreyDice.png" id="1_8iday"]
+[ext_resource type="Script" path="res://cardGame/cards/ability/DraggableDiceArea.cs" id="3_mgnkh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ae274"]
-size = Vector2(28, 28)
+size = Vector2(146, 29)
 
-[node name="HBoxContainer" type="HBoxContainer" node_paths=PackedStringArray("diceCostLabel", "abilityText", "draggableAreaVisual")]
+[node name="HBoxContainer" type="HBoxContainer" node_paths=PackedStringArray("diceCostLabel", "abilityText", "draggableDiceArea")]
+offset_right = 146.0
+offset_bottom = 69.0
 script = ExtResource("1_6ywi3")
 diceCostLabel = NodePath("DiceCost/RichTextLabel")
 abilityText = NodePath("RichTextLabel")
-draggableAreaVisual = NodePath("DiceCost/RigidBody2D/ColorRect")
+draggableDiceArea = NodePath("RigidBody2D")
 
 [node name="DiceCost" type="Control" parent="."]
 custom_minimum_size = Vector2(30, 30)
@@ -29,21 +32,9 @@ offset_left = 3.0
 offset_top = 3.0
 offset_right = 28.0
 offset_bottom = 26.0
+bbcode_enabled = true
 text = "3-4"
 fit_content = true
-
-[node name="RigidBody2D" type="RigidBody2D" parent="DiceCost"]
-gravity_scale = 0.0
-freeze = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DiceCost/RigidBody2D"]
-position = Vector2(15, 15)
-shape = SubResource("RectangleShape2D_ae274")
-
-[node name="ColorRect" type="ColorRect" parent="DiceCost/RigidBody2D"]
-offset_right = 30.0
-offset_bottom = 30.0
-color = Color(0.0705882, 0.0980392, 0.0980392, 0.509804)
 
 [node name="RichTextLabel" type="RichTextLabel" parent="."]
 layout_mode = 2
@@ -51,3 +42,20 @@ size_flags_horizontal = 3
 text = "asetasetsfeasefasefasefasefasef"
 fit_content = true
 scroll_active = false
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." node_paths=PackedStringArray("draggableAreaVisual")]
+gravity_scale = 0.0
+freeze = true
+script = ExtResource("3_mgnkh")
+diceInsideColor = Color(0.588235, 0.266667, 1, 0.643137)
+draggableAreaVisual = NodePath("ColorRect")
+
+[node name="ColorRect" type="ColorRect" parent="RigidBody2D"]
+visible = false
+offset_right = 147.0
+offset_bottom = 30.0
+color = Color(0.215025, 5.51097e-06, 0.166733, 0.509804)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D"]
+position = Vector2(74, 15.5)
+shape = SubResource("RectangleShape2D_ae274")

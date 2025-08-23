@@ -4,9 +4,9 @@ using System;
 public partial class DamageEffectResource : EffectResource
 {
 
-    public override void doEffect()
+    protected override void doEffectGeneric()
     {
-        GD.Print("did + " + intValue + " damage");
+        Enemy.instance.takeDamage(intValue);
     }
 
 }

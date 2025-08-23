@@ -3,6 +3,7 @@ using System;
 
 public partial class DiceObject : Node2D
 {
+    [ExportCategory("internal")]
     [Export] DiceResource dice;
     [Export] Sprite2D backgroundImage;
     [Export] RichTextLabel valueLabel;
@@ -11,20 +12,41 @@ public partial class DiceObject : Node2D
     [Export] int rollAnimationNumber = 5;
     [Export] float rollAnimationMinDelay = .1f;
     [Export] float rollAnimationMaxDelay = .2f;
+    [Export] Sprite2D lockedSprite;
 
     [ExportCategory("draggable")]
     [Export] Area2D area2D;
     bool draggable = false;
     bool isInsideDropable = false;
+    public bool isLocked { get; private set; } = false;
     private Vector2 offset;
-    AbilityObject abilityObjectInside;
-
+    Optional<DraggableDiceArea> diceArea = Optional.None<DraggableDiceArea>();
     private int rollCount = 0;
 
+    [Signal]
+    public delegate void clickedEventHandler(InputEvent inputEvent);
+
+    public DiceResource getDiceResource()
+    {
+        return dice;
+    }
+
+    public void lockDice(bool value)
+    {
+        isLocked = value;
+        lockedSprite.Visible = value;
+    }
+
+    private void emitClickSignal(InputEvent inputEvent)
+    {
+        EmitSignal(SignalName.clicked, inputEvent);
+    }
 
     public override void _Ready()
     {
         setDice(dice);
+        lockDice(false);
+        hitBox.GuiInput += emitClickSignal;
         hitBox.GuiInput += (@event) =>
         {
             if (@event.IsActionPressed("click"))
@@ -46,6 +68,37 @@ public partial class DiceObject : Node2D
                 draggable = false;
             }
         };
+        area2D.BodyEntered += (Node2D body) =>
+        {
+            if (body is DraggableDiceArea)
+            {
+                DraggableDiceArea area = (DraggableDiceArea)body;
+                diceArea = Optional.Some(area);
+                area.diceInside(this);
+            }
+        };
+        area2D.BodyExited += (Node2D body) =>
+        {
+            if (body is DraggableDiceArea)
+            {
+                DraggableDiceArea area = (DraggableDiceArea)body;
+                if (diceArea.HasValue && diceArea.GetValue().Equals(area))
+                {
+                    diceArea = Optional.None<DraggableDiceArea>();
+                }
+                area.diceExited();
+            }
+        };
+    }
+
+    private void resetToNormalPosition()
+    {
+        draggable = false;
+        hitBox.Visible = false;
+        CreateTween().TweenProperty(this, "position", new Vector2(0, 0), .2f).SetEase(Tween.EaseType.Out).Finished += () =>
+        {
+            hitBox.Visible = true;
+        };
     }
 
     public override void _Process(double delta)
@@ -65,7 +118,20 @@ public partial class DiceObject : Node2D
             if (Input.IsActionJustReleased("click"))
             {
                 DraggingUtil.Instance.isDragging = false;
-                CreateTween().TweenProperty(this, "position", new Vector2(0, 0), .2f).SetEase(Tween.EaseType.Out);
+                if (diceArea.HasValue)
+                {
+                    bool accepted = diceArea.GetValue().diceDroppedInArea(this);
+                    diceArea = Optional.None<DraggableDiceArea>();
+                    if (!accepted)
+                    {
+                        resetToNormalPosition();
+                    }
+                }
+                else
+                {
+                    resetToNormalPosition();
+                }
+
             }
         }
 
@@ -74,9 +140,12 @@ public partial class DiceObject : Node2D
 
     public void roll()
     {
-        rollCount = 0;
-        rollAnimationStep();
-        audio.Play();
+        if (!isLocked)
+        {
+            rollCount = 0;
+            rollAnimationStep();
+            audio.Play();
+        }
     }
 
     private void rollAnimationStep()
@@ -103,6 +172,7 @@ public partial class DiceObject : Node2D
         dice = (DiceResource)diceResource.Duplicate();
         dice.DiceRolled += updateDiceFace;
         backgroundImage.Texture = dice.image;
+        backgroundImage.Modulate = dice.imageColor;
         roll();
     }
 

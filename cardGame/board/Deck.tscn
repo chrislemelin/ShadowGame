@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://0bny1t1a0cpx"]
+
+[ext_resource type="Script" path="res://cardGame/board/Deck.cs" id="1_v2407"]
+[ext_resource type="Resource" uid="uid://bjs1jlru7lp7a" path="res://cardGame/cards/PawnCard.tres" id="2_0n2p0"]
+[ext_resource type="Texture2D" uid="uid://dq7shg4k6lsec" path="res://themes/sprites/square.png" id="2_kx51i"]
+
+[node name="Deck" type="Node2D" node_paths=PackedStringArray("cardCountLabel")]
+position = Vector2(-1, 0)
+script = ExtResource("1_v2407")
+cardCountLabel = NodePath("RichTextLabel")
+cards = [ExtResource("2_0n2p0"), ExtResource("2_0n2p0"), ExtResource("2_0n2p0"), ExtResource("2_0n2p0"), ExtResource("2_0n2p0"), ExtResource("2_0n2p0"), ExtResource("2_0n2p0"), ExtResource("2_0n2p0"), ExtResource("2_0n2p0"), ExtResource("2_0n2p0"), ExtResource("2_0n2p0")]
+
+[node name="Background" type="Sprite2D" parent="."]
+modulate = Color(5.53504e-07, 0.2499, 0.320252, 1)
+position = Vector2(0, 1)
+scale = Vector2(0.655, 1)
+texture = ExtResource("2_kx51i")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+offset_left = -44.0
+offset_top = -250.0
+offset_right = 52.0
+offset_bottom = -200.0
+theme_override_font_sizes/normal_font_size = 36
+bbcode_enabled = true
+text = "[center]20"
+fit_content = true
+scroll_active = false

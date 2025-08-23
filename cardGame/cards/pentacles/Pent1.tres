@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="CardResource" load_steps=12 format=3 uid="uid://cafi5c3myryap"]
+
+[ext_resource type="Script" path="res://util/OptionalIntResource.cs" id="1_goa15"]
+[ext_resource type="Script" path="res://cardGame/cards/CardResource.cs" id="1_p66re"]
+[ext_resource type="Script" path="res://cardGame/cards/diceCosts/DiceCostResource.cs" id="2_nokr7"]
+[ext_resource type="Script" path="res://cardGame/cards/ability/abilityEffect/RerollEffectResource.cs" id="3_mmx87"]
+[ext_resource type="Script" path="res://cardGame/cards/ability/AbilityResource.cs" id="3_orfar"]
+
+[sub_resource type="Resource" id="Resource_j6l2v"]
+script = ExtResource("1_goa15")
+_hasValue = false
+_value = 0
+
+[sub_resource type="Resource" id="Resource_suvku"]
+script = ExtResource("1_goa15")
+_hasValue = false
+_value = 0
+
+[sub_resource type="Resource" id="Resource_8slcf"]
+script = ExtResource("1_goa15")
+_hasValue = false
+_value = 0
+
+[sub_resource type="Resource" id="Resource_t1yyu"]
+script = ExtResource("2_nokr7")
+acceptAnyDice = true
+minAcceptDice = SubResource("Resource_suvku")
+maxAcceptDice = SubResource("Resource_j6l2v")
+singleValueAcceptDice = SubResource("Resource_8slcf")
+singleValueFloor = false
+singleValueCeil = false
+
+[sub_resource type="Resource" id="Resource_qyoqs"]
+script = ExtResource("3_mmx87")
+intValue = 0
+description = "Re roll the given dice"
+
+[sub_resource type="Resource" id="Resource_0p7r0"]
+script = ExtResource("3_orfar")
+diceCostResource = SubResource("Resource_t1yyu")
+effectResource = SubResource("Resource_qyoqs")
+
+[resource]
+script = ExtResource("1_p66re")
+name = "1 of Pent"
+maxHealth = 1
+attack = 0
+abilities = [SubResource("Resource_0p7r0")]
+playDiceCost = []

@@ -5,6 +5,7 @@ using System.Linq;
 
 public partial class Hand : Node
 {
+    public static Hand instance;
     [Export] Node2D cardHolder;
     [Export] PackedScene cardUITemplate;
     [Export] int cardWidth = 100;
@@ -13,7 +14,18 @@ public partial class Hand : Node
     private List<CardUI> cards = new List<CardUI>();
     Optional<CardUI> selectedCard;
 
-    public void addCard(CardResource cardResource) {
+    [Signal]
+    public delegate void cardPlayedEventHandler(CardUI cardUI);
+
+    public override void _Ready()
+    {
+        base._Ready();
+        instance = this;
+    }
+
+
+    public void addCard(CardResource cardResource)
+    {
         CardUI newcard = cardUITemplate.Instantiate() as CardUI;
         newcard.loadCard(cardResource);
         cards.Add(newcard);
@@ -40,7 +52,15 @@ public partial class Hand : Node
         }
     }
 
-    public CardUI getFirstCard() {
+    public void playCard(CardUI cardUI, BoardPosition BoardPosition)
+    {
+        removeCard(cardUI);
+        cardUI.cardPlayed(BoardPosition);
+        EmitSignal(SignalName.cardPlayed, cardUI);
+    }
+
+    public CardUI getFirstCard()
+    {
         return cards[0];
     }
 

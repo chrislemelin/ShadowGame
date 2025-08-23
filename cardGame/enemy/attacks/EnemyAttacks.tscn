@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://74etsrrw6145"]
+
+[ext_resource type="Script" path="res://cardGame/enemy/attacks/EnemyAttacks.cs" id="1_ki5fi"]
+[ext_resource type="PackedScene" uid="uid://dtu0k8en8rb4h" path="res://cardGame/enemy/attacks/EnemyAttack.tscn" id="1_tx3np"]
+
+[node name="EnemyAttacks" type="Node2D" node_paths=PackedStringArray("attacksParent")]
+script = ExtResource("1_ki5fi")
+attacksParent = NodePath("Node2D")
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="EnemyAttack" parent="Node2D" instance=ExtResource("1_tx3np")]
+
+[node name="EnemyAttack2" parent="Node2D" instance=ExtResource("1_tx3np")]
+position = Vector2(200, 0)
+lane = 1
+
+[node name="EnemyAttack3" parent="Node2D" instance=ExtResource("1_tx3np")]
+position = Vector2(400, 2)
+lane = 2
+
+[node name="EnemyAttack4" parent="Node2D" instance=ExtResource("1_tx3np")]
+position = Vector2(600, 3)
+lane = 3

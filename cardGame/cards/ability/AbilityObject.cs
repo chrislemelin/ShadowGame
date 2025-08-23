@@ -5,32 +5,46 @@ public partial class AbilityObject : Node
 {
     [Export] RichTextLabel diceCostLabel;
     [Export] RichTextLabel abilityText;
-    [Export] Control draggableAreaVisual;
-
+    [Export] DraggableDiceArea draggableDiceArea;
+    private AbilityResource abilityResource;
+    [Signal]
+    public delegate void abilityActivatedEventHandler();
     public bool isCardPlayed = false;
+
+    public override void _Ready()
+    {
+        base._Ready();
+        draggableDiceArea.DiceDroppedInArea += executeEffect;
+    }
+
+    public void executeEffect(DiceObject diceObject)
+    {
+        EmitSignal(SignalName.abilityActivated);
+        abilityResource.doEffect(diceObject);
+        if (!abilityResource.isRepeatable)
+        {
+            draggableDiceArea.setActivate(false);
+        }
+    }
+
 
     public void cardPlayed()
     {
         isCardPlayed = true;
+        draggableDiceArea.activate();
+    }
+
+    public void activate()
+    {
+        draggableDiceArea.activate();
     }
 
     public void load(AbilityResource abilityResource)
     {
-        diceCostLabel.Text = abilityResource.getDiceCostString();
+        this.abilityResource = abilityResource;
+        diceCostLabel.Text = TextHelper.centered(abilityResource.getDiceCostString());
         abilityText.Text = abilityResource.getEffectDescription();
-    }
-
-    public override void _Process(double delta)
-    {
-        base._Process(delta);
-        if (isCardPlayed)
-        {
-            draggableAreaVisual.Visible = DraggingUtil.Instance.isDragging;
-        }
-        else
-        {
-            draggableAreaVisual.Visible = false;
-        }
+        draggableDiceArea.load(abilityResource.getDiceCostResource());
     }
 
 

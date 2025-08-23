@@ -1,0 +1,56 @@
+[gd_scene load_steps=19 format=3 uid="uid://c6prln10msq2o"]
+
+[ext_resource type="Script" path="res://cardGame/manager/GameManager.cs" id="1_g0fy0"]
+[ext_resource type="PackedScene" uid="uid://3rk8t2r10c4s" path="res://cardGame/board/Board.tscn" id="2_gddkm"]
+[ext_resource type="PackedScene" uid="uid://kx87g3s0hw8s" path="res://cardGame/board/Hand.tscn" id="3_3tyh6"]
+[ext_resource type="Resource" uid="uid://bjs1jlru7lp7a" path="res://cardGame/cards/PawnCard.tres" id="4_v4k2e"]
+[ext_resource type="PackedScene" uid="uid://db1h42ynv5hqx" path="res://cardGame/dice/DiceHolder.tscn" id="5_wpiy5"]
+[ext_resource type="PackedScene" uid="uid://do7qnc86vfr3a" path="res://cardGame/enemy/Enemy.tscn" id="6_7u566"]
+[ext_resource type="PackedScene" uid="uid://0bny1t1a0cpx" path="res://cardGame/board/Deck.tscn" id="7_3bnqp"]
+[ext_resource type="Script" path="res://cardGame/enemy/attacks/EnemyAttackResource.cs" id="7_maxib"]
+[ext_resource type="PackedScene" uid="uid://dld1mpuhtxqtk" path="res://cardGame/playerHealth/PlayerHealth.tscn" id="8_rll6r"]
+[ext_resource type="Resource" uid="uid://dph278b1swx1e" path="res://cardGame/cards/swords/Sword1.tres" id="9_fadw3"]
+[ext_resource type="Resource" uid="uid://b0y8ebapol16y" path="res://cardGame/cards/swords/Sword2.tres" id="9_kku3w"]
+[ext_resource type="Resource" uid="uid://cafi5c3myryap" path="res://cardGame/cards/pentacles/Pent1.tres" id="10_do5y4"]
+[ext_resource type="Resource" uid="uid://df8msf1gx0fa0" path="res://cardGame/cards/wands/Wand1.tres" id="11_7tq18"]
+[ext_resource type="Resource" uid="uid://ybxx4clr6yan" path="res://cardGame/cards/swords/Sword3.tres" id="12_xs62s"]
+[ext_resource type="Resource" uid="uid://cojdrgkntw1yd" path="res://cardGame/cards/wands/Wand2.tres" id="13_uwgqp"]
+[ext_resource type="Resource" uid="uid://ds6dj1l3axudy" path="res://cardGame/cards/pentacles/Pent2.tres" id="14_m7qma"]
+[ext_resource type="Resource" uid="uid://c0v1r7xy0cxj1" path="res://cardGame/cards/pentacles/Pent3.tres" id="15_vvcdw"]
+
+[sub_resource type="Resource" id="Resource_t3spo"]
+script = ExtResource("7_maxib")
+numberOfAttacks = 2
+damage = 2
+type = 0
+
+[node name="BoardScene" type="Node2D" node_paths=PackedStringArray("cardLocations", "enemy", "hand", "diceHolder", "deck")]
+script = ExtResource("1_g0fy0")
+cardLocations = NodePath("CardLocations")
+enemy = NodePath("Enemy")
+hand = NodePath("Hand")
+diceHolder = NodePath("DiceHolder")
+deck = NodePath("Deck")
+
+[node name="CardLocations" parent="." node_paths=PackedStringArray("hand") instance=ExtResource("2_gddkm")]
+position = Vector2(283, 242)
+hand = NodePath("../Hand")
+
+[node name="Hand" parent="." instance=ExtResource("3_3tyh6")]
+position = Vector2(645, 818)
+cardResource = ExtResource("4_v4k2e")
+
+[node name="Enemy" parent="." instance=ExtResource("6_7u566")]
+position = Vector2(282, 20)
+delayBeforeAttacks = 2
+attacks = [SubResource("Resource_t3spo")]
+
+[node name="Deck" parent="." instance=ExtResource("7_3bnqp")]
+position = Vector2(1748, 870)
+cards = [ExtResource("9_kku3w"), ExtResource("9_fadw3"), ExtResource("10_do5y4"), ExtResource("11_7tq18"), ExtResource("12_xs62s"), ExtResource("13_uwgqp"), ExtResource("14_m7qma"), ExtResource("15_vvcdw")]
+
+[node name="PlayerHealth" parent="." instance=ExtResource("8_rll6r")]
+position = Vector2(282, 692)
+
+[node name="DiceHolder" parent="." instance=ExtResource("5_wpiy5")]
+position = Vector2(1152, 259)

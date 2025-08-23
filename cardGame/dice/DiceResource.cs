@@ -7,6 +7,8 @@ public partial class DiceResource : Resource
     [Export] private int rangeMin = 1;
     [Export] private int rangeMax = 4;
     [Export] public Texture2D image;
+    [Export] public Color imageColor;
+
     
     [Signal]
     public delegate void DiceRolledEventHandler();

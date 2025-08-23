@@ -1,0 +1,55 @@
+[gd_scene load_steps=6 format=3 uid="uid://do7qnc86vfr3a"]
+
+[ext_resource type="PackedScene" uid="uid://cvljf0xb0skd5" path="res://cardGame/enemy/EnemyHealth.tscn" id="1_2bcph"]
+[ext_resource type="Texture2D" uid="uid://dq7shg4k6lsec" path="res://themes/sprites/square.png" id="1_b5gll"]
+[ext_resource type="Script" path="res://cardGame/enemy/Enemy.cs" id="1_jbfyx"]
+[ext_resource type="PackedScene" uid="uid://74etsrrw6145" path="res://cardGame/enemy/attacks/EnemyAttacks.tscn" id="3_mlele"]
+[ext_resource type="Script" path="res://cardGame/enemy/EnemyFrozenUI.cs" id="5_77o53"]
+
+[node name="Enemy" type="Node2D" node_paths=PackedStringArray("enemyHealth", "enemyAttacks", "enemyFrozenUI")]
+script = ExtResource("1_jbfyx")
+enemyHealth = NodePath("EnemyHealth")
+enemyAttacks = NodePath("EnemyAttacks")
+enemyFrozenUI = NodePath("Frozen")
+delayBeforeAttacks = 1
+
+[node name="Background" type="Sprite2D" parent="."]
+modulate = Color(0.582279, 0.423759, 2.88785e-07, 1)
+position = Vector2(369, 35)
+scale = Vector2(1.85, 0.1725)
+texture = ExtResource("1_b5gll")
+
+[node name="EnemyHealth" parent="." instance=ExtResource("1_2bcph")]
+position = Vector2(256, 0)
+
+[node name="EnemyAttacks" parent="." instance=ExtResource("3_mlele")]
+position = Vector2(76, 144)
+
+[node name="Frozen" type="Node2D" parent="." node_paths=PackedStringArray("label")]
+visible = false
+script = ExtResource("5_77o53")
+label = NodePath("HBoxContainer/RichTextLabel2")
+
+[node name="Background2" type="Sprite2D" parent="Frozen"]
+modulate = Color(0.206357, 0.475758, 0.683888, 1)
+position = Vector2(371, 127)
+scale = Vector2(1.85, 0.1725)
+texture = ExtResource("1_b5gll")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Frozen"]
+offset_left = 1.0
+offset_top = 105.0
+offset_right = 741.0
+offset_bottom = 145.0
+alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Frozen/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+bbcode_enabled = true
+text = "[right] FROZEN"
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="Frozen/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "3"
